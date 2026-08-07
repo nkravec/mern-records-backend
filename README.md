@@ -7,6 +7,11 @@ Express + MongoDB REST API, adapted from MongoDB's official
 Node.js service runs correctly on an arm64 (Apple Silicon / VMware Fusion)
 self-hosted GitHub Actions runner. Not a product — a validation harness.
 
+This repo has no CI workflow and no self-hosted runner of its own — by
+design, not oversight. arm64 validation for this repo was done via a
+one-off manual check (SSH onto the runner VM, not repeatable CI); only
+`mern-records-frontend` has a runner/workflow.
+
 ## Endpoints
 
 - `GET /record` — list all records
