@@ -12,9 +12,21 @@ import { ObjectId } from "mongodb";
 const router = express.Router();
 
 // This section will help you get a list of all the records.
+// Optional filters: `q` matches name, position or department (case-insensitive
+// substring); `level` matches the level exactly, ignoring case.
 router.get("/", async (req, res) => {
+  const filter = {};
+  const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+  if (q) {
+    const pattern = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+    filter.$or = [{ name: pattern }, { position: pattern }, { department: pattern }];
+  }
+  const level = typeof req.query.level === "string" ? req.query.level.trim() : "";
+  if (level) {
+    filter.level = new RegExp(`^${level.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+  }
   let collection = await db.collection("records");
-  let results = await collection.find({}).toArray();
+  let results = await collection.find(filter).toArray();
   res.send(results).status(200);
 });
 
@@ -35,6 +47,7 @@ router.post("/", async (req, res) => {
       name: req.body.name,
       position: req.body.position,
       level: req.body.level,
+      department: req.body.department,
     };
     let collection = await db.collection("records");
     let result = await collection.insertOne(newDocument);
@@ -54,6 +67,7 @@ router.patch("/:id", async (req, res) => {
         name: req.body.name,
         position: req.body.position,
         level: req.body.level,
+        department: req.body.department,
       },
     };
 

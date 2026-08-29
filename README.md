@@ -14,7 +14,7 @@ one-off manual check (SSH onto the runner VM, not repeatable CI); only
 
 ## Endpoints
 
-- `GET /record` — list all records
+- `GET /record` — list records; optional `?q=<text>` (matches name, position or department) and `?level=<Intern|Junior|Senior>` filters
 - `GET /record/:id` — get one record
 - `POST /record` — create a record (`{ name, position, level }`)
 - `PATCH /record/:id` — update a record
